@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 
-const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+const API_BASE = process.env.REACT_APP_API_URL || window.location.origin;
 const DEFAULT_USERNAME = 'Sathvik';
 const DEFAULT_PASSWORD = 'Sathvik@123';
 
@@ -94,7 +94,7 @@ function App() {
     formData.append('file', selectedFile);
 
     try {
-      const response = await fetch(`${API_BASE}/session`, {
+      const response = await fetch(resolveApiUrl('/session'), {
         method: 'POST',
         body: formData,
       });
@@ -147,7 +147,7 @@ function App() {
     setError(null);
 
     try {
-      const response = await fetch(`${API_BASE}/session/${sessionId}/answer`, {
+      const response = await fetch(resolveApiUrl(`/session/${sessionId}/answer`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ answer: userAnswer }),
